@@ -29,6 +29,153 @@ pair<int, int> wybor_pola(){
     return {wiersz,kolumna};
 }
 // funkcja sprawdzajaca czy krol jest pod szachem
+bool szach(bierka tablica[8][8], string kolor){
+    pair<int,int> w_krola;
+    for(int i = 0;i < 8; i++){
+        for(int j = 0;j < 8; j++){
+            if(tablica[i][j].figura == "krol" && tablica[i][j].kolor == kolor){
+                w_krola = {i,j};
+                break;
+            }
+        }
+    }
+    if(kolor == "czarny"){
+        if(tablica[w_krola.first + 1][w_krola.second - 1].figura == "pion" && tablica[w_krola.first + 1][w_krola.second - 1].kolor != kolor){
+            return true;
+        }
+        if(tablica[w_krola.first + 1][w_krola.second + 1].figura == "pion" && tablica[w_krola.first + 1][w_krola.second + 1].kolor != kolor){
+            return true;
+        }
+    }
+    if(kolor == "bialy"){
+        if(tablica[w_krola.first - 1][w_krola.second - 1].figura == "pion" && tablica[w_krola.first - 1][w_krola.second - 1].kolor != kolor){
+            return true;
+        }
+        if(tablica[w_krola.first - 1][w_krola.second + 1].figura == "pion" && tablica[w_krola.first - 1][w_krola.second + 1].kolor != kolor){
+            return true;
+        }
+    }
+    for(int i = w_krola.first + 1; i < 8;i++){
+        if(tablica[i][w_krola.second].figura != "puste_pole"){
+            if(tablica[i][w_krola.second].kolor != kolor && (tablica[i][w_krola.second].figura == "wierza" || tablica[i][w_krola.second].figura == "hetman")){
+                return true;
+            }
+            break;
+        }
+    }
+    for(int i = w_krola.second + 1; i < 8;i++){
+        if(tablica[w_krola.first][i].figura != "puste_pole"){
+            if(tablica[w_krola.first][i].kolor != kolor  && (tablica[w_krola.first][i].figura == "wierza" || tablica[w_krola.first][i].figura == "hetman")){
+                return true;
+            }
+            break;
+        }
+    }
+    for(int i = w_krola.first - 1; i >= 0;i--){
+        if(tablica[i][w_krola.second].figura != "puste_pole"){
+            if(tablica[i][w_krola.second].kolor != kolor && (tablica[i][w_krola.second].figura == "wierza" || tablica[i][w_krola.second].figura == "hetman")){
+                return true;
+            }
+            break;
+        }
+    }
+    for(int i = w_krola.second - 1; i >= 0;i--){
+        if(tablica[w_krola.first][i].figura != "puste_pole"){
+            if(tablica[w_krola.first][i].kolor != kolor && (tablica[w_krola.first][i].figura == "wierza" || tablica[w_krola.first][i].figura == "hetman")){
+                return true;
+            }
+            break;
+        }
+    }
+    int wiersz = w_krola.first,kolumna = w_krola.second;
+    while(wiersz < 7 && kolumna < 7){
+        wiersz++;
+        kolumna++;
+        if(tablica[wiersz][kolumna].figura != "puste_pole"){
+            if(tablica[wiersz][kolumna].kolor != kolor && (tablica[wiersz][kolumna].figura == "goniec" || tablica[wiersz][kolumna].figura == "hetman")){
+                return true;
+            }
+            break;
+        } 
+    }
+    wiersz = w_krola.first;
+    kolumna = w_krola.second;
+    while(wiersz >0 && kolumna < 7){
+        wiersz--;
+        kolumna++;
+        if(tablica[wiersz][kolumna].figura != "puste_pole"){
+            if(tablica[wiersz][kolumna].kolor != kolor && (tablica[wiersz][kolumna].figura == "goniec" || tablica[wiersz][kolumna].figura == "hetman")){
+                return true;
+            }
+            break;
+        } 
+    }
+    wiersz = w_krola.first;
+    kolumna = w_krola.second;
+    while(wiersz >0 && kolumna >0){
+        wiersz--;
+        kolumna--;
+        if(tablica[wiersz][kolumna].figura != "puste_pole"){
+            if(tablica[wiersz][kolumna].kolor != kolor  && (tablica[wiersz][kolumna].figura == "goniec" || tablica[wiersz][kolumna].figura == "hetman")){
+                return true;
+            }
+            break;
+        } 
+    }
+    wiersz = w_krola.first;
+    kolumna = w_krola.second;
+    while(wiersz <7 && kolumna >0){
+        wiersz++;
+        kolumna--;
+        if(tablica[wiersz][kolumna].figura != "puste_pole"){
+            if(tablica[wiersz][kolumna].kolor != kolor  && (tablica[wiersz][kolumna].figura == "goniec" || tablica[wiersz][kolumna].figura == "hetman")){
+                return true;
+            }
+            break;
+        } 
+    }
+    if(w_krola.first + 2 <= 7 && w_krola.second + 1 <=7){
+        if(tablica[w_krola.first + 2][w_krola.second + 1].figura == "skoczek" && tablica[w_krola.first + 2][w_krola.second + 1].kolor != kolor){
+            return true;
+        }
+    }
+    if(w_krola.first + 2 <= 7 && w_krola.second -1 >=0){
+        if(tablica[w_krola.first + 2][w_krola.second - 1].figura == "skoczek" && tablica[w_krola.first + 2][w_krola.second - 1].kolor != kolor){
+            return true;
+        } 
+    }
+    if(w_krola.first  - 2 >= 0 && w_krola.second -1 >=0){
+        if(tablica[w_krola.first  - 2][w_krola.second - 1].figura == "skoczek" && tablica[w_krola.first  - 2][w_krola.second - 1].kolor != kolor){
+            return true;
+        }
+    }
+    if(w_krola.first  - 2 >= 0 && w_krola.second + 1 <= 7){
+        if(tablica[w_krola.first  - 2][w_krola.second + 1].figura == "skoczek" && tablica[w_krola.first  - 2][w_krola.second + 1].kolor != kolor){
+            return true;
+        }
+    }
+    if(w_krola.second - 2 >= 0 && w_krola.first + 1 <= 7){
+        if(tablica[w_krola.first + 1][w_krola.second - 2].figura == "skoczek" && tablica[w_krola.first + 1][w_krola.second - 2].kolor != kolor){
+            return true;
+        }
+    }
+    if(w_krola.second - 2 >= 0 && w_krola.first - 1 >= 0){
+        if(tablica[w_krola.first - 1][w_krola.second - 2].figura == "skoczek" && tablica[w_krola.first - 1][w_krola.second - 2].kolor != kolor){
+            return true;
+        }
+    }
+    if(w_krola.second + 2 <= 7 && w_krola.first + 1 <= 7){
+        if(tablica[w_krola.first + 1][w_krola.second + 2].figura == "skoczek" && tablica[w_krola.first + 1][w_krola.second + 2].kolor != kolor){
+            return true;
+        }
+    }
+    if(w_krola.second + 2 <= 7 && w_krola.first - 1 >= 0){
+        if(tablica[w_krola.first - 1][w_krola.second + 2].figura == "skoczek" && tablica[w_krola.first - 1][w_krola.second + 2].kolor != kolor){
+            return true;
+        }
+    }
+    return false;
+}
 
 //dodać funkcje sprawdzającą czy ruch powoduje odkrycie króla na szacha
 void czyszczenie(bierka tablica[8][8]){
@@ -521,7 +668,7 @@ bool is_legal(pair<int,int> w_figury, pair<int,int> w_ruchu,string figura, strin
     //dodać ruch roszady
 }
 
-void ruch(bierka tablica[8][8],bierka puste_pole){
+void ruch(bierka tablica[8][8],bierka puste_pole, string kolor_przy_ruchu){
     string figura,kolor;
     pair<int, int> wspolzedne_figury;
     pair<int, int> wspolzedne_ruchu;
@@ -536,7 +683,8 @@ void ruch(bierka tablica[8][8],bierka puste_pole){
             tablica[wspolzedne_figury.first][wspolzedne_figury.second].wybrany = true;
             atakowany(wspolzedne_figury, figura, kolor, tablica);
             wyswietlanie(tablica);
-        }while(figura == "puste_pole");
+            cout << kolor << kolor_przy_ruchu;
+        }while(figura == "puste_pole" || kolor != kolor_przy_ruchu);
         cout << "Wybierz pole na ktore chcesz sie ruszyc: ";
         wspolzedne_ruchu = wybor_pola();
         if(is_legal(wspolzedne_figury, wspolzedne_ruchu, figura, kolor, tablica) != true){
@@ -627,9 +775,17 @@ int main(){
         {wierza_b,skoczek_b,goniec_b,hetman_b,krol_b,goniec_b,skoczek_b,wierza_b}
     };
     // wyswietlanie(szachownica);
+    string kolor_przy_ruchu = "bialy";
     while(true){
-        ruch(szachownica, puste_pole);
-        // wyswietlanie(szachownica);
+        if(kolor_przy_ruchu == "bialy"){
+            ruch(szachownica, puste_pole, kolor_przy_ruchu);
+            kolor_przy_ruchu = "czarny";
+        }
+        if(kolor_przy_ruchu == "czarny"){
+            ruch(szachownica, puste_pole, kolor_przy_ruchu);
+            kolor_przy_ruchu = "bialy";
+        }
+        
     }
     cout << endl << "Nacisnij Enter, aby zakonczyc..." << flush;
     cin.ignore(1000,'\n');
