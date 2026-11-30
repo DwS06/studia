@@ -2,3 +2,6 @@
 *.o
 *.out
 .vscode/
+!Studia/Szachy/.vscode/
+!Studia/Szachy/.vscode/launch.json
+!Studia/Szachy/.vscode/tasks.json

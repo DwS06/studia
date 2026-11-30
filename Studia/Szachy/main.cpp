@@ -41,24 +41,29 @@ bool szach(bierka tablica[8][8], string kolor){
     }
     if(kolor == "czarny"){
         if(tablica[w_krola.first + 1][w_krola.second - 1].figura == "pion" && tablica[w_krola.first + 1][w_krola.second - 1].kolor != kolor){
+            tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         }
         if(tablica[w_krola.first + 1][w_krola.second + 1].figura == "pion" && tablica[w_krola.first + 1][w_krola.second + 1].kolor != kolor){
+            tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         }
     }
     if(kolor == "bialy"){
         if(tablica[w_krola.first - 1][w_krola.second - 1].figura == "pion" && tablica[w_krola.first - 1][w_krola.second - 1].kolor != kolor){
+            tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         }
         if(tablica[w_krola.first - 1][w_krola.second + 1].figura == "pion" && tablica[w_krola.first - 1][w_krola.second + 1].kolor != kolor){
+            tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         }
     }
     for(int i = w_krola.first + 1; i < 8;i++){
         if(tablica[i][w_krola.second].figura != "puste_pole"){
             if(tablica[i][w_krola.second].kolor != kolor && (tablica[i][w_krola.second].figura == "wierza" || tablica[i][w_krola.second].figura == "hetman")){
-                return true;
+                tablica[w_krola.first][w_krola.second].atakowany = true;
+            return true;
             }
             break;
         }
@@ -66,7 +71,8 @@ bool szach(bierka tablica[8][8], string kolor){
     for(int i = w_krola.second + 1; i < 8;i++){
         if(tablica[w_krola.first][i].figura != "puste_pole"){
             if(tablica[w_krola.first][i].kolor != kolor  && (tablica[w_krola.first][i].figura == "wierza" || tablica[w_krola.first][i].figura == "hetman")){
-                return true;
+                tablica[w_krola.first][w_krola.second].atakowany = true;
+            return true;
             }
             break;
         }
@@ -74,7 +80,8 @@ bool szach(bierka tablica[8][8], string kolor){
     for(int i = w_krola.first - 1; i >= 0;i--){
         if(tablica[i][w_krola.second].figura != "puste_pole"){
             if(tablica[i][w_krola.second].kolor != kolor && (tablica[i][w_krola.second].figura == "wierza" || tablica[i][w_krola.second].figura == "hetman")){
-                return true;
+                tablica[w_krola.first][w_krola.second].atakowany = true;
+            return true;
             }
             break;
         }
@@ -82,7 +89,8 @@ bool szach(bierka tablica[8][8], string kolor){
     for(int i = w_krola.second - 1; i >= 0;i--){
         if(tablica[w_krola.first][i].figura != "puste_pole"){
             if(tablica[w_krola.first][i].kolor != kolor && (tablica[w_krola.first][i].figura == "wierza" || tablica[w_krola.first][i].figura == "hetman")){
-                return true;
+                tablica[w_krola.first][w_krola.second].atakowany = true;
+            return true;
             }
             break;
         }
@@ -93,7 +101,8 @@ bool szach(bierka tablica[8][8], string kolor){
         kolumna++;
         if(tablica[wiersz][kolumna].figura != "puste_pole"){
             if(tablica[wiersz][kolumna].kolor != kolor && (tablica[wiersz][kolumna].figura == "goniec" || tablica[wiersz][kolumna].figura == "hetman")){
-                return true;
+                tablica[w_krola.first][w_krola.second].atakowany = true;
+            return true;
             }
             break;
         } 
@@ -105,7 +114,8 @@ bool szach(bierka tablica[8][8], string kolor){
         kolumna++;
         if(tablica[wiersz][kolumna].figura != "puste_pole"){
             if(tablica[wiersz][kolumna].kolor != kolor && (tablica[wiersz][kolumna].figura == "goniec" || tablica[wiersz][kolumna].figura == "hetman")){
-                return true;
+                tablica[w_krola.first][w_krola.second].atakowany = true;
+            return true;
             }
             break;
         } 
@@ -117,7 +127,8 @@ bool szach(bierka tablica[8][8], string kolor){
         kolumna--;
         if(tablica[wiersz][kolumna].figura != "puste_pole"){
             if(tablica[wiersz][kolumna].kolor != kolor  && (tablica[wiersz][kolumna].figura == "goniec" || tablica[wiersz][kolumna].figura == "hetman")){
-                return true;
+                tablica[w_krola.first][w_krola.second].atakowany = true;
+            return true;
             }
             break;
         } 
@@ -129,55 +140,62 @@ bool szach(bierka tablica[8][8], string kolor){
         kolumna--;
         if(tablica[wiersz][kolumna].figura != "puste_pole"){
             if(tablica[wiersz][kolumna].kolor != kolor  && (tablica[wiersz][kolumna].figura == "goniec" || tablica[wiersz][kolumna].figura == "hetman")){
-                return true;
+                tablica[w_krola.first][w_krola.second].atakowany = true;
+            return true;
             }
             break;
         } 
     }
     if(w_krola.first + 2 <= 7 && w_krola.second + 1 <=7){
         if(tablica[w_krola.first + 2][w_krola.second + 1].figura == "skoczek" && tablica[w_krola.first + 2][w_krola.second + 1].kolor != kolor){
+            tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         }
     }
     if(w_krola.first + 2 <= 7 && w_krola.second -1 >=0){
         if(tablica[w_krola.first + 2][w_krola.second - 1].figura == "skoczek" && tablica[w_krola.first + 2][w_krola.second - 1].kolor != kolor){
+            tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         } 
     }
     if(w_krola.first  - 2 >= 0 && w_krola.second -1 >=0){
         if(tablica[w_krola.first  - 2][w_krola.second - 1].figura == "skoczek" && tablica[w_krola.first  - 2][w_krola.second - 1].kolor != kolor){
+            tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         }
     }
     if(w_krola.first  - 2 >= 0 && w_krola.second + 1 <= 7){
         if(tablica[w_krola.first  - 2][w_krola.second + 1].figura == "skoczek" && tablica[w_krola.first  - 2][w_krola.second + 1].kolor != kolor){
+            tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         }
     }
     if(w_krola.second - 2 >= 0 && w_krola.first + 1 <= 7){
         if(tablica[w_krola.first + 1][w_krola.second - 2].figura == "skoczek" && tablica[w_krola.first + 1][w_krola.second - 2].kolor != kolor){
+            tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         }
     }
     if(w_krola.second - 2 >= 0 && w_krola.first - 1 >= 0){
         if(tablica[w_krola.first - 1][w_krola.second - 2].figura == "skoczek" && tablica[w_krola.first - 1][w_krola.second - 2].kolor != kolor){
+            tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         }
     }
     if(w_krola.second + 2 <= 7 && w_krola.first + 1 <= 7){
         if(tablica[w_krola.first + 1][w_krola.second + 2].figura == "skoczek" && tablica[w_krola.first + 1][w_krola.second + 2].kolor != kolor){
+            tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         }
     }
     if(w_krola.second + 2 <= 7 && w_krola.first - 1 >= 0){
         if(tablica[w_krola.first - 1][w_krola.second + 2].figura == "skoczek" && tablica[w_krola.first - 1][w_krola.second + 2].kolor != kolor){
+            tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         }
     }
     return false;
 }
-
-//dodać funkcje sprawdzającą czy ruch powoduje odkrycie króla na szacha
 void czyszczenie(bierka tablica[8][8]){
     for(int wiersz = 0; wiersz < 8; wiersz++){
         for(int kolumna = 0; kolumna < 8; kolumna++){
@@ -187,6 +205,24 @@ void czyszczenie(bierka tablica[8][8]){
     }
 }
 void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablica[8][8]){
+    if(figura == "pion"){
+        if(kolor == "bialy"){
+            if(tablica[w_figury.first - 1][w_figury.second + 1].kolor == "czarny"){
+                tablica[w_figury.first - 1][w_figury.second + 1].atakowany = true;
+            }
+            if(tablica[w_figury.first - 1][w_figury.second - 1].kolor == "czarny"){
+                tablica[w_figury.first - 1][w_figury.second - 1].atakowany == true;
+            }
+        }
+        if(kolor == "czarny"){
+            if(tablica[w_figury.first + 1][w_figury.second + 1].kolor == "bialy"){
+                tablica[w_figury.first + 1][w_figury.second + 1].atakowany = true;
+            }
+            if(tablica[w_figury.first + 1][w_figury.second - 1].kolor == "bialy"){
+                tablica[w_figury.first + 1][w_figury.second - 1].atakowany = true;
+            }
+        }
+    }
     if(figura == "wierza"){
         for(int i = w_figury.first + 1; i < 8;i++){
             if(tablica[i][w_figury.second].figura != "puste_pole"){
@@ -667,14 +703,30 @@ bool is_legal(pair<int,int> w_figury, pair<int,int> w_ruchu,string figura, strin
     return false;
     //dodać ruch roszady
 }
+bool sprawdz_czy_ruch_ratuje_lub_nie_odkrywa_krola(bierka tablica[8][8], pair<int,int> wspolzedne_figury, pair<int,int> wspolzedne_ruchu, bierka puste_pole, string kolor_przy_ruchu){
+    bierka kopia[8][8];
+    for(int i = 0;i < 8;i++){
+        for(int j = 0;j<8;j++){
+            kopia[i][j] = tablica[i][j];
+        }
+    }
+    kopia[wspolzedne_ruchu.first][wspolzedne_ruchu.second] = kopia[wspolzedne_figury.first][wspolzedne_figury.second];
+    kopia[wspolzedne_figury.first][wspolzedne_figury.second] = puste_pole;
+    if(szach(kopia, kolor_przy_ruchu))return false;
+    else{return true;}
+}
 
 void ruch(bierka tablica[8][8],bierka puste_pole, string kolor_przy_ruchu){
     string figura,kolor;
     pair<int, int> wspolzedne_figury;
     pair<int, int> wspolzedne_ruchu;
+    bool check;
     do{
         do{
             czyszczenie(tablica);
+            check = szach(tablica, kolor_przy_ruchu);
+
+            
             wyswietlanie(tablica);
             cout << "Wybierz pole z bierką ktorą chcesz wykonac ruch: ";
             wspolzedne_figury = wybor_pola();
@@ -687,14 +739,14 @@ void ruch(bierka tablica[8][8],bierka puste_pole, string kolor_przy_ruchu){
         }while(figura == "puste_pole" || kolor != kolor_przy_ruchu);
         cout << "Wybierz pole na ktore chcesz sie ruszyc: ";
         wspolzedne_ruchu = wybor_pola();
-        if(is_legal(wspolzedne_figury, wspolzedne_ruchu, figura, kolor, tablica) != true){
+        if(is_legal(wspolzedne_figury, wspolzedne_ruchu, figura, kolor, tablica) != true || sprawdz_czy_ruch_ratuje_lub_nie_odkrywa_krola(tablica,wspolzedne_figury,wspolzedne_ruchu,puste_pole,kolor_przy_ruchu) != true){
             cout << "\nTen ruch nie jest legalny. Sproboj ponownie\n";
         }
-    }while(is_legal(wspolzedne_figury, wspolzedne_ruchu, figura, kolor, tablica) != true);
-    if(is_legal(wspolzedne_figury, wspolzedne_ruchu, figura, kolor, tablica) == true){
+    }while(is_legal(wspolzedne_figury, wspolzedne_ruchu, figura, kolor, tablica) != true || sprawdz_czy_ruch_ratuje_lub_nie_odkrywa_krola(tablica,wspolzedne_figury,wspolzedne_ruchu,puste_pole,kolor_przy_ruchu) != true);
+    // if(is_legal(wspolzedne_figury, wspolzedne_ruchu, figura, kolor, tablica) == true){
         tablica[wspolzedne_ruchu.first][wspolzedne_ruchu.second] = tablica[wspolzedne_figury.first][wspolzedne_figury.second];
         tablica[wspolzedne_figury.first][wspolzedne_figury.second] = puste_pole;
-    }
+    // }
     
 
 }
