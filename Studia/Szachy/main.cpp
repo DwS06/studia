@@ -40,21 +40,25 @@ bool szach(bierka tablica[8][8], string kolor){
         }
     }
     if(kolor == "czarny"){
-        if(tablica[w_krola.first + 1][w_krola.second - 1].figura == "pion" && tablica[w_krola.first + 1][w_krola.second - 1].kolor != kolor){
+        if(w_krola.first + 1 <= 7 && w_krola.second - 1 >= 0 &&
+           tablica[w_krola.first + 1][w_krola.second - 1].figura == "pion" && tablica[w_krola.first + 1][w_krola.second - 1].kolor != kolor){
             tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         }
-        if(tablica[w_krola.first + 1][w_krola.second + 1].figura == "pion" && tablica[w_krola.first + 1][w_krola.second + 1].kolor != kolor){
+        if(w_krola.first + 1 <= 7 && w_krola.second + 1 <= 7 &&
+           tablica[w_krola.first + 1][w_krola.second + 1].figura == "pion" && tablica[w_krola.first + 1][w_krola.second + 1].kolor != kolor){
             tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         }
     }
     if(kolor == "bialy"){
-        if(tablica[w_krola.first - 1][w_krola.second - 1].figura == "pion" && tablica[w_krola.first - 1][w_krola.second - 1].kolor != kolor){
+        if(w_krola.first - 1 >= 0 && w_krola.second - 1 >= 0 &&
+           tablica[w_krola.first - 1][w_krola.second - 1].figura == "pion" && tablica[w_krola.first - 1][w_krola.second - 1].kolor != kolor){
             tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         }
-        if(tablica[w_krola.first - 1][w_krola.second + 1].figura == "pion" && tablica[w_krola.first - 1][w_krola.second + 1].kolor != kolor){
+        if(w_krola.first - 1 >= 0 && w_krola.second + 1 <= 7 &&
+           tablica[w_krola.first - 1][w_krola.second + 1].figura == "pion" && tablica[w_krola.first - 1][w_krola.second + 1].kolor != kolor){
             tablica[w_krola.first][w_krola.second].atakowany = true;
             return true;
         }
@@ -439,7 +443,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
         }
     }
 }
-
 bool is_legal(pair<int,int> w_figury, pair<int,int> w_ruchu,string figura, string kolor,bierka tablica[8][8]){
     bool legal = false;
     if(figura == "pion"){
@@ -715,7 +718,6 @@ bool sprawdz_czy_ruch_ratuje_lub_nie_odkrywa_krola(bierka tablica[8][8], pair<in
     if(szach(kopia, kolor_przy_ruchu))return false;
     else{return true;}
 }
-
 void ruch(bierka tablica[8][8],bierka puste_pole, string kolor_przy_ruchu){
     string figura,kolor;
     pair<int, int> wspolzedne_figury;
@@ -739,10 +741,10 @@ void ruch(bierka tablica[8][8],bierka puste_pole, string kolor_przy_ruchu){
         }while(figura == "puste_pole" || kolor != kolor_przy_ruchu);
         cout << "Wybierz pole na ktore chcesz sie ruszyc: ";
         wspolzedne_ruchu = wybor_pola();
-        if(is_legal(wspolzedne_figury, wspolzedne_ruchu, figura, kolor, tablica) != true || sprawdz_czy_ruch_ratuje_lub_nie_odkrywa_krola(tablica,wspolzedne_figury,wspolzedne_ruchu,puste_pole,kolor_przy_ruchu) != true){
+        if(is_legal(wspolzedne_figury, wspolzedne_ruchu, figura, kolor, tablica) != true /*|| sprawdz_czy_ruch_ratuje_lub_nie_odkrywa_krola(tablica,wspolzedne_figury,wspolzedne_ruchu,puste_pole,kolor_przy_ruchu) != true*/){
             cout << "\nTen ruch nie jest legalny. Sproboj ponownie\n";
         }
-    }while(is_legal(wspolzedne_figury, wspolzedne_ruchu, figura, kolor, tablica) != true || sprawdz_czy_ruch_ratuje_lub_nie_odkrywa_krola(tablica,wspolzedne_figury,wspolzedne_ruchu,puste_pole,kolor_przy_ruchu) != true);
+    }while(is_legal(wspolzedne_figury, wspolzedne_ruchu, figura, kolor, tablica) != true /*|| sprawdz_czy_ruch_ratuje_lub_nie_odkrywa_krola(tablica,wspolzedne_figury,wspolzedne_ruchu,puste_pole,kolor_przy_ruchu) != true*/);
     // if(is_legal(wspolzedne_figury, wspolzedne_ruchu, figura, kolor, tablica) == true){
         tablica[wspolzedne_ruchu.first][wspolzedne_ruchu.second] = tablica[wspolzedne_figury.first][wspolzedne_figury.second];
         tablica[wspolzedne_figury.first][wspolzedne_figury.second] = puste_pole;
