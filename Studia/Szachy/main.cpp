@@ -2,7 +2,6 @@
 #include <cmath>
 using namespace std;
 // Rzeczy do zrobienia:
-//  - roszada DONE
 //  - mat
 //  - pat
 //  - en passaunt
