@@ -1,14 +1,8 @@
 #include <iostream>
 #include <cmath>
 using namespace std;
-// w atakowany() albo zrobić takie same pętle poza if(figura) dla sprawdzania widzenia albo zrobić oddzielną funkcję od tego,
-// bo widzenie jest rejestrowane tylko dla figury którą wybiera gracz a nie dla wszystkich na planszy.
-//  - trzeba zrobić funkcję iterującą po każdej bierce i wywołującą funkcję zaznaczającą wartość bool widziany.
-//  - wykorzystać kod funkcji atakowany() usuwając działalność atakowania (xd).
-//  - usunąć zbędne sprawdzanie widzenia z funkcji atakowany().
-//
-// roszada działa lecz można roszadę zrobić przez pola widziane co jest nie prawidłowe
 // Rzeczy do zrobienia:
+//  - roszada DONE
 //  - mat
 //  - pat
 //  - en passaunt
@@ -41,7 +35,7 @@ pair<int, int> wybor_pola(){
     string pole;
     do{
         cout << "wybierz pole: ";
-        cin >> pole;
+        std::cin >> pole;
         if(pole.size() == 2 && pole[0] >= 'a' && pole[0] <= 'h' &&
            pole[1] >= '1' && pole[1] <= '8'){
             int kolumna = pole[0] - 'a';
@@ -73,7 +67,7 @@ void awans(bierka tablica[8][8], pair<int,int> w_piona){
     cout << "\n G - Goniec";
     do{
         cout << "\nWpisz literke odpowiadajaca figurze w ktora chcesz zamienic piona: ";
-        cin >> wybor;
+        std::cin >> wybor;
         if(wybor == 'H' || wybor == 'W' || wybor == 'G' || wybor == 'S' || wybor == 'h' || wybor == 'w' || wybor == 'g' || wybor == 's'){
             break;
         }
@@ -294,7 +288,197 @@ void czyszczenie(bierka tablica[8][8]){
         for(int kolumna = 0; kolumna < 8; kolumna++){
             tablica[wiersz][kolumna].atakowany = false;
             tablica[wiersz][kolumna].wybrany = false;
-            tablica[wiersz][kolumna].widziany = false;
+            tablica[wiersz][kolumna].widziany = "";
+        }
+    }
+}
+void widziany(bierka tablica[8][8]){
+    pair<int,int> w_figury;
+    string figura, kolor;
+    for(int x = 0; x < 8; x++){
+        for(int y = 0; y < 8; y++){
+            w_figury = {x,y};
+            kolor = tablica[x][y].kolor;
+            figura = tablica[x][y].figura; 
+            if(figura == "pion"){
+                if(kolor == "bialy"){
+                    if(w_figury.first > 0 && w_figury.second < 7){
+                        tablica[w_figury.first - 1][w_figury.second + 1].widziany.push_back('b');
+                    }
+                    if(w_figury.first > 0 && w_figury.second > 0){
+                        tablica[w_figury.first - 1][w_figury.second + 1].widziany.push_back('b');
+                    }
+                    
+                }
+                if(kolor == "czarny"){
+                    if(w_figury.first < 7 && w_figury.second < 7){
+                        tablica[w_figury.first - 1][w_figury.second + 1].widziany.push_back('c');
+                    }
+                    if(w_figury.first < 7 && w_figury.second > 0){
+                        tablica[w_figury.first - 1][w_figury.second + 1].widziany.push_back('c');
+                    }
+                }
+            }
+            if(figura == "wierza"){
+                for(int i = w_figury.first + 1; i < 8;i++){
+                    if(kolor == "bialy")tablica[i][w_figury.second].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[i][w_figury.second].widziany.push_back('c');
+                    if(tablica[i][w_figury.second].figura != "puste_pole")break;
+                }
+                for(int i = w_figury.second + 1; i < 8;i++){
+                    if(kolor == "bialy")tablica[w_figury.first][i].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[w_figury.first][i].widziany.push_back('c');
+                    if(tablica[w_figury.first][i].figura != "puste_pole")break;
+                }
+                for(int i = w_figury.first - 1; i >= 0;i--){
+                    if(kolor == "bialy")tablica[i][w_figury.second].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[i][w_figury.second].widziany.push_back('c');
+                    if(tablica[i][w_figury.second].figura != "puste_pole")break;
+                }
+                for(int i = w_figury.second - 1; i >= 0;i--){
+                    if(kolor == "bialy")tablica[w_figury.first][i].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[w_figury.first][i].widziany.push_back('c');
+                    if(tablica[w_figury.first][i].figura != "puste_pole")break;
+                    
+                }
+            }
+            if(figura == "goniec"){
+                int wiersz = w_figury.first,kolumna = w_figury.second;
+                while(wiersz < 7 && kolumna < 7){
+                    wiersz++;
+                    kolumna++;
+                    if(kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
+                    if(tablica[wiersz][kolumna].figura != "puste_pole")break;
+                }
+                wiersz = w_figury.first;
+                kolumna = w_figury.second;
+                while(wiersz >0 && kolumna < 7){
+                    wiersz--;
+                    kolumna++;
+                    if(kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
+                    if(tablica[wiersz][kolumna].figura != "puste_pole")break;
+                }
+                wiersz = w_figury.first;
+                kolumna = w_figury.second;
+                while(wiersz >0 && kolumna >0){
+                    wiersz--;
+                    kolumna--;
+                    if(kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
+                    if(tablica[wiersz][kolumna].figura != "puste_pole")break;
+                }
+                wiersz = w_figury.first;
+                kolumna = w_figury.second;
+                while(wiersz <7 && kolumna >0){
+                    wiersz++;
+                    kolumna--;
+                    if(kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
+                    if(tablica[wiersz][kolumna].figura != "puste_pole")break;
+                }
+            }
+            if(figura == "hetman"){
+                int wiersz = w_figury.first,kolumna = w_figury.second;
+                while(wiersz < 7 && kolumna < 7){
+                    wiersz++;
+                    kolumna++;
+                    if(kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
+                    if(tablica[wiersz][kolumna].figura != "puste_pole")break;
+                }
+                wiersz = w_figury.first;
+                kolumna = w_figury.second;
+                while(wiersz >0 && kolumna < 7){
+                    wiersz--;
+                    kolumna++;
+                    if(kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
+                    if(tablica[wiersz][kolumna].figura != "puste_pole")break;
+                }
+                wiersz = w_figury.first;
+                kolumna = w_figury.second;
+                while(wiersz >0 && kolumna >0){
+                    wiersz--;
+                    kolumna--;
+                    if(kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
+                    if(tablica[wiersz][kolumna].figura != "puste_pole")break;
+                }
+                wiersz = w_figury.first;
+                kolumna = w_figury.second;
+                while(wiersz <7 && kolumna >0){
+                    wiersz++;
+                    kolumna--;
+                    if(kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
+                    if(tablica[wiersz][kolumna].figura != "puste_pole")break;
+                }
+                for(int i = w_figury.first + 1; i < 8;i++){
+                    if(kolor == "bialy")tablica[i][w_figury.second].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[i][w_figury.second].widziany.push_back('c');
+                    if(tablica[i][w_figury.second].figura != "puste_pole")break;
+                }
+                for(int i = w_figury.second + 1; i < 8;i++){
+                    if(kolor == "bialy")tablica[w_figury.first][i].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[w_figury.first][i].widziany.push_back('c');
+                    if(tablica[w_figury.first][i].figura != "puste_pole")break;
+                }
+                for(int i = w_figury.first - 1; i >= 0;i--){
+                    if(kolor == "bialy")tablica[i][w_figury.second].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[i][w_figury.second].widziany.push_back('c');
+                    if(tablica[i][w_figury.second].figura != "puste_pole")break;
+                }
+                for(int i = w_figury.second - 1; i >= 0;i--){
+                    if(tablica[w_figury.first][i].kolor == "bialy")tablica[w_figury.first][i].widziany.push_back('b');
+                    if(tablica[w_figury.first][i].kolor == "czarny")tablica[w_figury.first][i].widziany.push_back('c');
+                    if(tablica[w_figury.first][i].figura != "puste_pole")break;
+                }
+            }
+            if(figura == "skoczek"){
+                if(w_figury.first + 2 <= 7 && w_figury.second + 1 <=7){
+                    if(kolor == "bialy")tablica[w_figury.first + 2][w_figury.second + 1].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[w_figury.first + 2][w_figury.second + 1].widziany.push_back('c');
+                }
+                if(w_figury.first + 2 <= 7 && w_figury.second -1 >=0){
+                    if(kolor == "bialy")tablica[w_figury.first + 2][w_figury.second - 1].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[w_figury.first + 2][w_figury.second - 1].widziany.push_back('c'); 
+                }
+                if(w_figury.first  - 2 >= 0 && w_figury.second -1 >=0){
+                    if(kolor == "bialy")tablica[w_figury.first  - 2][w_figury.second - 1].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[w_figury.first  - 2][w_figury.second - 1].widziany.push_back('c');
+                }
+                if(w_figury.first  - 2 >= 0 && w_figury.second + 1 <= 7){
+                    if(kolor == "bialy")tablica[w_figury.first  - 2][w_figury.second + 1].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[w_figury.first  - 2][w_figury.second + 1].widziany.push_back('c');
+                }
+                if(w_figury.second - 2 >= 0 && w_figury.first + 1 <= 7){
+                    if(kolor == "bialy")tablica[w_figury.first + 1][w_figury.second - 2].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[w_figury.first + 1][w_figury.second - 2].widziany.push_back('c');
+                }
+                if(w_figury.second - 2 >= 0 && w_figury.first - 1 >= 0){
+                    if(kolor == "bialy")tablica[w_figury.first - 1][w_figury.second - 2].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[w_figury.first - 1][w_figury.second - 2].widziany.push_back('c');
+                }
+                if(w_figury.second + 2 <= 7 && w_figury.first + 1 <= 7){
+                    if(kolor == "bialy")tablica[w_figury.first + 1][w_figury.second + 2].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[w_figury.first + 1][w_figury.second + 2].widziany.push_back('c');
+                }
+                if(w_figury.second + 2 <= 7 && w_figury.first - 1 >= 0){
+                    if(kolor == "bialy")tablica[w_figury.first - 1][w_figury.second + 2].widziany.push_back('b');
+                    if(kolor == "czarny")tablica[w_figury.first - 1][w_figury.second + 2].widziany.push_back('c');
+                }
+            }
+            if(figura == "krol"){
+                for(int wiersz = w_figury.first - 1; wiersz <= w_figury.first + 1;wiersz++){
+                    for(int kolumna = w_figury.second - 1;kolumna <= w_figury.second + 1;kolumna++){
+                        if(!czy_pole_poprawne({wiersz,kolumna}))continue;
+                        if(kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
+                        if(kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
+                    }
+                }
+            }
         }
     }
 }
@@ -302,14 +486,12 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
     if(figura == "pion"){
         if(kolor == "bialy"){
             if(w_figury.first > 0 && w_figury.second < 7){
-                tablica[w_figury.first - 1][w_figury.second + 1].widziany.push_back('b');
                 if(tablica[w_figury.first - 1][w_figury.second + 1].kolor == "czarny"){
                     tablica[w_figury.first - 1][w_figury.second + 1].atakowany = true;
                     
                 }
             }
             if(w_figury.first > 0 && w_figury.second > 0){
-                tablica[w_figury.first - 1][w_figury.second + 1].widziany.push_back('b');
                 if(tablica[w_figury.first - 1][w_figury.second - 1].kolor == "czarny"){
                     tablica[w_figury.first - 1][w_figury.second - 1].atakowany = true;
                     
@@ -319,14 +501,12 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
         }
         if(kolor == "czarny"){
             if(w_figury.first < 7 && w_figury.second < 7){
-                tablica[w_figury.first - 1][w_figury.second + 1].widziany.push_back('c');
                 if(tablica[w_figury.first + 1][w_figury.second + 1].kolor == "bialy"){
                     tablica[w_figury.first + 1][w_figury.second + 1].atakowany = true;
                     
                 }
             }
             if(w_figury.first < 7 && w_figury.second > 0){
-                tablica[w_figury.first - 1][w_figury.second + 1].widziany.push_back('c');
                 if(tablica[w_figury.first + 1][w_figury.second - 1].kolor == "bialy"){
                     tablica[w_figury.first + 1][w_figury.second - 1].atakowany = true;
                 }
@@ -335,8 +515,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
     }
     if(figura == "wierza"){
         for(int i = w_figury.first + 1; i < 8;i++){
-            if(tablica[i][w_figury.second].kolor == "bialy")tablica[i][w_figury.second].widziany.push_back('b');
-            if(tablica[i][w_figury.second].kolor == "czarny")tablica[i][w_figury.second].widziany.push_back('c');
             if(tablica[i][w_figury.second].figura != "puste_pole"){
                 if(tablica[i][w_figury.second].kolor != kolor){
                     tablica[i][w_figury.second].atakowany = true;
@@ -345,8 +523,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
             }
         }
         for(int i = w_figury.second + 1; i < 8;i++){
-            if(tablica[w_figury.first][i].kolor == "bialy")tablica[w_figury.first][i].widziany.push_back('b');
-            if(tablica[w_figury.first][i].kolor == "czarny")tablica[w_figury.first][i].widziany.push_back('c');
             if(tablica[w_figury.first][i].figura != "puste_pole"){
                 if(tablica[w_figury.first][i].kolor != kolor){
                     tablica[w_figury.first][i].atakowany = true;
@@ -355,8 +531,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
             }
         }
         for(int i = w_figury.first - 1; i >= 0;i--){
-            if(tablica[i][w_figury.second].kolor == "bialy")tablica[i][w_figury.second].widziany.push_back('b');
-            if(tablica[i][w_figury.second].kolor == "czarny")tablica[i][w_figury.second].widziany.push_back('c');
             if(tablica[i][w_figury.second].figura != "puste_pole"){
                 if(tablica[i][w_figury.second].kolor != kolor){
                     tablica[i][w_figury.second].atakowany = true;
@@ -365,8 +539,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
             }
         }
         for(int i = w_figury.second - 1; i >= 0;i--){
-            if(tablica[w_figury.first][i].kolor == "bialy")tablica[w_figury.first][i].widziany.push_back('b');
-            if(tablica[w_figury.first][i].kolor == "czarny")tablica[w_figury.first][i].widziany.push_back('c');
             if(tablica[w_figury.first][i].figura != "puste_pole"){
                 if(tablica[w_figury.first][i].kolor != kolor){
                     tablica[w_figury.first][i].atakowany = true;
@@ -380,8 +552,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
         while(wiersz < 7 && kolumna < 7){
             wiersz++;
             kolumna++;
-            if(tablica[wiersz][kolumna].kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
-            if(tablica[wiersz][kolumna].kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
             if(tablica[wiersz][kolumna].figura != "puste_pole"){
                 if(tablica[wiersz][kolumna].kolor != kolor){
                     tablica[wiersz][kolumna].atakowany = true;
@@ -394,8 +564,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
         while(wiersz >0 && kolumna < 7){
             wiersz--;
             kolumna++;
-            if(tablica[wiersz][kolumna].kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
-            if(tablica[wiersz][kolumna].kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
             if(tablica[wiersz][kolumna].figura != "puste_pole"){
                 if(tablica[wiersz][kolumna].kolor != kolor){
                     tablica[wiersz][kolumna].atakowany = true;
@@ -408,8 +576,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
         while(wiersz >0 && kolumna >0){
             wiersz--;
             kolumna--;
-            if(tablica[wiersz][kolumna].kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
-            if(tablica[wiersz][kolumna].kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
             if(tablica[wiersz][kolumna].figura != "puste_pole"){
                 if(tablica[wiersz][kolumna].kolor != kolor){
                     tablica[wiersz][kolumna].atakowany = true;
@@ -422,8 +588,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
         while(wiersz <7 && kolumna >0){
             wiersz++;
             kolumna--;
-            if(tablica[wiersz][kolumna].kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
-            if(tablica[wiersz][kolumna].kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
             if(tablica[wiersz][kolumna].figura != "puste_pole"){
                 if(tablica[wiersz][kolumna].kolor != kolor){
                     tablica[wiersz][kolumna].atakowany = true;
@@ -437,8 +601,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
         while(wiersz < 7 && kolumna < 7){
             wiersz++;
             kolumna++;
-            if(tablica[wiersz][kolumna].kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
-            if(tablica[wiersz][kolumna].kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
             if(tablica[wiersz][kolumna].figura != "puste_pole"){
                 if(tablica[wiersz][kolumna].kolor != kolor){
                     tablica[wiersz][kolumna].atakowany = true;
@@ -451,8 +613,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
         while(wiersz >0 && kolumna < 7){
             wiersz--;
             kolumna++;
-            if(tablica[wiersz][kolumna].kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
-            if(tablica[wiersz][kolumna].kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
             if(tablica[wiersz][kolumna].figura != "puste_pole"){
                 if(tablica[wiersz][kolumna].kolor != kolor){
                     tablica[wiersz][kolumna].atakowany = true;
@@ -465,8 +625,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
         while(wiersz >0 && kolumna >0){
             wiersz--;
             kolumna--;
-            if(tablica[wiersz][kolumna].kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
-            if(tablica[wiersz][kolumna].kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
             if(tablica[wiersz][kolumna].figura != "puste_pole"){
                 if(tablica[wiersz][kolumna].kolor != kolor){
                     tablica[wiersz][kolumna].atakowany = true;
@@ -479,8 +637,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
         while(wiersz <7 && kolumna >0){
             wiersz++;
             kolumna--;
-            if(tablica[wiersz][kolumna].kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
-            if(tablica[wiersz][kolumna].kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
             if(tablica[wiersz][kolumna].figura != "puste_pole"){
                 if(tablica[wiersz][kolumna].kolor != kolor){
                     tablica[wiersz][kolumna].atakowany = true;
@@ -489,8 +645,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
             } 
         }
         for(int i = w_figury.first + 1; i < 8;i++){
-            if(tablica[i][w_figury.second].kolor == "bialy")tablica[i][w_figury.second].widziany.push_back('b');
-            if(tablica[i][w_figury.second].kolor == "czarny")tablica[i][w_figury.second].widziany.push_back('c');
             if(tablica[i][w_figury.second].figura != "puste_pole"){
                 if(tablica[i][w_figury.second].kolor != kolor){
                     tablica[i][w_figury.second].atakowany = true;
@@ -499,8 +653,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
             }
         }
         for(int i = w_figury.second + 1; i < 8;i++){
-            if(tablica[w_figury.first][i].kolor == "bialy")tablica[w_figury.first][i].widziany.push_back('b');
-            if(tablica[w_figury.first][i].kolor == "czarny")tablica[w_figury.first][i].widziany.push_back('c');
             if(tablica[w_figury.first][i].figura != "puste_pole"){
                 if(tablica[w_figury.first][i].kolor != kolor){
                     tablica[w_figury.first][i].atakowany = true;
@@ -509,8 +661,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
             }
         }
         for(int i = w_figury.first - 1; i >= 0;i--){
-            if(tablica[i][w_figury.second].kolor == "bialy")tablica[i][w_figury.second].widziany.push_back('b');
-            if(tablica[i][w_figury.second].kolor == "czarny")tablica[i][w_figury.second].widziany.push_back('c');
             if(tablica[i][w_figury.second].figura != "puste_pole"){
                 if(tablica[i][w_figury.second].kolor != kolor){
                     tablica[i][w_figury.second].atakowany = true;
@@ -519,8 +669,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
             }
         }
         for(int i = w_figury.second - 1; i >= 0;i--){
-            if(tablica[w_figury.first][i].kolor == "bialy")tablica[w_figury.first][i].widziany.push_back('b');
-            if(tablica[w_figury.first][i].kolor == "czarny")tablica[w_figury.first][i].widziany.push_back('c');
             if(tablica[w_figury.first][i].figura != "puste_pole"){
                 if(tablica[w_figury.first][i].kolor != kolor){
                     tablica[w_figury.first][i].atakowany = true;
@@ -531,57 +679,41 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
     }
     if(figura == "skoczek"){
         if(w_figury.first + 2 <= 7 && w_figury.second + 1 <=7){
-            if(kolor == "bialy")tablica[w_figury.first + 2][w_figury.second + 1].widziany.push_back('b');
-            if(kolor == "czarny")tablica[w_figury.first + 2][w_figury.second + 1].widziany.push_back('c');
             if(tablica[w_figury.first + 2][w_figury.second + 1].figura != "puste_pole" && tablica[w_figury.first + 2][w_figury.second + 1].kolor != kolor){
                 tablica[w_figury.first + 2][w_figury.second + 1].atakowany = true;
             }
         }
         if(w_figury.first + 2 <= 7 && w_figury.second -1 >=0){
-            if(kolor == "bialy")tablica[w_figury.first + 2][w_figury.second - 1].widziany.push_back('b');
-            if(kolor == "czarny")tablica[w_figury.first + 2][w_figury.second - 1].widziany.push_back('c');
             if(tablica[w_figury.first + 2][w_figury.second - 1].figura != "puste_pole" && tablica[w_figury.first + 2][w_figury.second - 1].kolor != kolor){
                 tablica[w_figury.first + 2][w_figury.second - 1].atakowany = true;
             } 
         }
         if(w_figury.first  - 2 >= 0 && w_figury.second -1 >=0){
-            if(kolor == "bialy")tablica[w_figury.first  - 2][w_figury.second - 1].widziany.push_back('b');
-            if(kolor == "czarny")tablica[w_figury.first  - 2][w_figury.second - 1].widziany.push_back('c');
             if(tablica[w_figury.first  - 2][w_figury.second - 1].figura != "puste_pole" && tablica[w_figury.first  - 2][w_figury.second - 1].kolor != kolor){
                 tablica[w_figury.first  - 2][w_figury.second - 1].atakowany = true;
             }
         }
         if(w_figury.first  - 2 >= 0 && w_figury.second + 1 <= 7){
-            if(kolor == "bialy")tablica[w_figury.first  - 2][w_figury.second + 1].widziany.push_back('b');
-            if(kolor == "czarny")tablica[w_figury.first  - 2][w_figury.second + 1].widziany.push_back('c');
             if(tablica[w_figury.first  - 2][w_figury.second + 1].figura != "puste_pole" && tablica[w_figury.first  - 2][w_figury.second + 1].kolor != kolor){
                 tablica[w_figury.first  - 2][w_figury.second + 1].atakowany = true;
             }
         }
         if(w_figury.second - 2 >= 0 && w_figury.first + 1 <= 7){
-            if(kolor == "bialy")tablica[w_figury.first + 1][w_figury.second - 2].widziany.push_back('b');
-            if(kolor == "czarny")tablica[w_figury.first + 1][w_figury.second - 2].widziany.push_back('c');
             if(tablica[w_figury.first + 1][w_figury.second - 2].figura != "puste_pole" && tablica[w_figury.first + 1][w_figury.second - 2].kolor != kolor){
                 tablica[w_figury.first + 1][w_figury.second - 2].atakowany = true;
             }
         }
         if(w_figury.second - 2 >= 0 && w_figury.first - 1 >= 0){
-            if(kolor == "bialy")tablica[w_figury.first - 1][w_figury.second - 2].widziany.push_back('b');
-            if(kolor == "czarny")tablica[w_figury.first - 1][w_figury.second - 2].widziany.push_back('c');
             if(tablica[w_figury.first - 1][w_figury.second - 2].figura != "puste_pole" && tablica[w_figury.first - 1][w_figury.second - 2].kolor != kolor){
                 tablica[w_figury.first - 1][w_figury.second - 2].atakowany = true;
             }
         }
         if(w_figury.second + 2 <= 7 && w_figury.first + 1 <= 7){
-            if(kolor == "bialy")tablica[w_figury.first + 1][w_figury.second + 2].widziany.push_back('b');
-            if(kolor == "czarny")tablica[w_figury.first + 1][w_figury.second + 2].widziany.push_back('c');
             if(tablica[w_figury.first + 1][w_figury.second + 2].figura != "puste_pole" && tablica[w_figury.first + 1][w_figury.second + 2].kolor != kolor){
                 tablica[w_figury.first + 1][w_figury.second + 2].atakowany = true;
             }
         }
         if(w_figury.second + 2 <= 7 && w_figury.first - 1 >= 0){
-            if(kolor == "bialy")tablica[w_figury.first - 1][w_figury.second + 2].widziany.push_back('b');
-            if(kolor == "czarny")tablica[w_figury.first - 1][w_figury.second + 2].widziany.push_back('c');
             if(tablica[w_figury.first - 1][w_figury.second + 2].figura != "puste_pole" && tablica[w_figury.first - 1][w_figury.second + 2].kolor != kolor){
                 tablica[w_figury.first - 1][w_figury.second + 2].atakowany = true;
             }
@@ -591,8 +723,6 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
         for(int wiersz = w_figury.first - 1; wiersz <= w_figury.first + 1;wiersz++){
             for(int kolumna = w_figury.second - 1;kolumna <= w_figury.second + 1;kolumna++){
                 if(!czy_pole_poprawne({wiersz,kolumna}))continue;
-                if(tablica[wiersz][kolumna].kolor == "bialy")tablica[wiersz][kolumna].widziany.push_back('b');
-                if(tablica[wiersz][kolumna].kolor == "czarny")tablica[wiersz][kolumna].widziany.push_back('c');
                 if(tablica[wiersz][kolumna].figura != "puste_pole" && tablica[wiersz][kolumna].kolor != kolor){
                     tablica[wiersz][kolumna].atakowany = true;
                 }
@@ -600,6 +730,7 @@ void atakowany(pair<int,int> w_figury, string figura, string kolor,bierka tablic
         }
     }
 }
+
 bool is_legal(pair<int,int> w_figury, pair<int,int> w_ruchu,string figura, string kolor,bierka tablica[8][8]){
     bool legal = false;
     if(figura == "pion"){
@@ -907,7 +1038,9 @@ void ruch(bierka tablica[8][8],bierka puste_pole, string kolor_przy_ruchu){
             kolor = tablica[wspolzedne_figury.first][wspolzedne_figury.second].kolor;
             tablica[wspolzedne_figury.first][wspolzedne_figury.second].wybrany = true;
             atakowany(wspolzedne_figury, figura, kolor, tablica);
+            widziany(tablica);
             wyswietlanie(tablica);
+            cout << tablica[7][5].widziany;
         }while(figura == "puste_pole" || kolor != kolor_przy_ruchu);
         cout << "Wybierz pole na ktore chcesz sie ruszyc: ";
         wspolzedne_ruchu = wybor_pola();
@@ -1028,8 +1161,8 @@ int main(){
         
     }
     cout << endl << "Nacisnij Enter, aby zakonczyc..." << flush;
-    cin.ignore(1000,'\n');
-    cin.get();
+    std::cin.ignore(1000,'\n');
+    std::cin.get();
     
 
     return 0;
